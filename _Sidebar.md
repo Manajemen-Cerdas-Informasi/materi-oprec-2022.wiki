@@ -4,3 +4,5 @@
     * [Apa itu laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel#apa-itu-laravel)
   * [Interactive Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Interactive-Laravel)
   * [Deployment](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment)
+    * [Membuat VPS di Digital Ocean](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment#membuat-virtual-private-server-di-digital-ocean)
+    * [Deploy Aplikasi Laravel di VPS](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment#deploy-aplikasi-laravel-menggunakan-virtual-private-server)
