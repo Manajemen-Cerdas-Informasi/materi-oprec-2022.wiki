@@ -1,14 +1,17 @@
-# Berkontribusi di Proyek Open Source
-## Camin MCI 2022
+# Cara Berkontribusi di Proyek Open Source
 
-Repository ini digunakan untuk mendata calon admin MCI tahun 2022. Jika Anda tertarik untuk menjadi admin, silakan lakukan PR (Pull Request) pada berkas ini.
+Github saat ini sudah menjadi rumah bagi proyek-proyek open source.
 
-Gunakan format berikut:
-**Nama Lengkap, [Nama Portofolio](Alamat Portofolio)** <br>
-_NB: boleh mencantumkan link github / linkedin / medium dll_
+Jutaan programmer dari seluruh dunia menaruh kodenya di sana.
 
-Berikut adalah daftar calon admin MCI:
-1. Amanda Rozi Kurnia, [Github](github.com/yoursemicolon)
-2. ...
-3. ...
-4. ...
+Bahkan proyek open source seperti [Linux](https://github.com/torvalds/linux), [Cinnamon](https://github.com/linuxmint/Cinnamon), [Laravel](https://github.com/laravel/laravel), [BlankOn](https://github.com/BlankOn), dll. menggunakan Github.
+
+Bagaimana proyek-proyek itu digarap bersama?
+
+Itulah yang akan kita pelajari. Kita akan belajar tentang Git dan Github workflow atau alur kerja Github untuk berkontribusi pada proyek open source.
+
+Kita akan langsung melakukan kontribusi pada proyek “dummy” yang sudah disiapkan.
+
+## Langkah-langkah Berkontribusi pada Proyek Open Source di Github
+Ada beberapa langkah yang harus dilakukan untuk berkontribusi di Proyek open source:
+
