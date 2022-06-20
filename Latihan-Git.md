@@ -43,4 +43,4 @@ Setelah itu, Github akan melakukan komparasi. Apakah ada kode yang bentrok atau 
 
 ![image](https://user-images.githubusercontent.com/68369091/174601596-34577114-a7d6-498e-b9a2-69de5b09598d.png)
 
-Silahkan isi judul Pull Request dan pesan yang ingin disampaikan ke komunitas. Setelah itu admin atau owner akan melakukan review kontribusimu. Biasanya akan terjadi diskusi untuk membahas pull request yang telah kita buat. Apakah akan ditolak atau diterima? Kalau diterima, biasanya akan ada tulisan “Marged” berwarna ungu.
+Silahkan isi judul Pull Request dan pesan yang ingin disampaikan ke komunitas. Setelah itu admin atau owner akan melakukan review kontribusimu. Biasanya akan terjadi diskusi untuk membahas pull request yang telah kita buat. Apakah akan ditolak atau diterima? Kalau diterima, biasanya akan ada tulisan “Merged” berwarna ungu.
