@@ -237,3 +237,146 @@ git diff <nama cabang> <nama cabang>
 ```
 
 # Perintah untuk Membatalkan Revisi
+
+Terkadang pada perubahan yang kita lakukan terjadi kesalahan dan kita ingin mengembalikannya seperti keadaan sebelumnya. Maka kita perlu menyuruh git untuk megembalikannya. Ada beberapa perintah yang digunakan diantaranya: git checkout, git reset, dan git revert.
+
+## Membatalkan Perubahan
+
+Jika revisi kita belum staged ataupun committed, kita bisa mengembalikannya menggunakan perintah git checkout nama_file.html.
+
+Contoh: Misalkan kita akan merubah isi dari file index.html pada repositori project-01.
+
+![image](https://user-images.githubusercontent.com/68369091/174575497-17eeb2fe-599b-426a-aeb7-8fc71535deaa.png)
+
+Sekarang kita akan membatalkan perubahan tersebut. Karena kita belum melakukan stage dan commit, maka kita bisa menggnakan perintah:
+```
+git checkout index.html
+```
+Perubahan yang baru saja kita lakukan akan dibatalkan. Kalau tidak percaya, coba saja periksa file yang sudah dirubah tadi atau cek dengan perintah git status.
+```
+$ git status
+On branch master
+nothing to commit, working directory clean
+```
+Hati-hati! Terkadang perintah ini sangat berbahaya, karena akan menghapus perubahan yang baru saja dilakukan.
+
+Bila kita sudah merubah banyak hal, maka itu akan sia-sia setelah menjalankan perintah ini.
+
+
+## Membatalkan Perubahan File yang Sudah dalam Kondisi staged
+
+Kondisi staged merupakan kondisi file yang sudah di add (git add), namun belum disimpan (git commit) ke dalam Git.
+
+Sebagai contoh, kita lakukan perubahan lagi di file index.html seperti pada contoh sebelumnya.
+
+Setelah itu, kita ubah kondisi file menjadi staged dengan perintah:
+```
+git add index.html
+```
+Cek statunya dulu:
+```
+$ git status
+On branch master
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    modified:   index.html
+```
+Nah, file index.html sudah masuk ke dalam kondisi staged. Untuk mengubahnya menjadi kondisi modified, kita bisa menggunakan perintah git reset.
+```
+git reset index.html
+```
+Cek statusnya lagi:
+```
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+    modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+Sekarang file index.html sudah dalam kondisi modified, kita bisa membatalkan perubahannya dengan perintah git checkout seperti contoh sebelumnya.
+```
+git checkout index.html
+```
+Maka perubahan yang kita lakukan akan dibatalkan.
+
+## Membatalkan Perubahan File yang Sudah dalam Kondisi Commited
+
+Sekarang bagaimana kalau filenya sudah dalam kondisi commited dan kita ingin mengembalikannya? Untuk melakukan ini, kita harus mengetahui nomer commit, kemudian mengembalikan perubahannya seperti pada nomer commit tersebut.
+
+Misalkan, kita ubah kembali file index.html.
+
+Kemudian kita melakukan commit.
+```
+git add index.html
+git commit -m "belajar git greget!"
+```
+Sekarang kita akan melihat nomer commit dengan perintah git log.
+
+![image](https://user-images.githubusercontent.com/68369091/174576752-fa5eb837-ecc4-4abb-8f50-bf5532c1b382.png)
+
+Kita akan mengembalikan kondisi file index.html, seperti pada commit sebelumnya. Maka kita bisa menggunakan perintah:
+```
+git checkout ffdc9c7c44a9aefeea4db0fb7d0cfe8c87a67ac1 index.html
+```
+Seperti mesin waktu, kita sudah mengembalikan keadaan file index.html seperti keadaan saat commit tersebut. Namun, saat ini kondisi index.html dalam keadaan staged. Kita bisa kembalikan ke dalam kondisi modified dengan perintah git reset.
+```
+git reset index.html
+```
+Pada contoh tersebut, kita sudah berhasil mengembalikan file index.html ke dalam keadaan seperti commit sebelumnya.
+
+Apabila kita ingin mengembalikan seluruh file dalam commit, kita cukup melakukan checkout ke nomer commit saja, tanpa diikuti nama file. Contoh:
+```
+git checkout f0c0d51828669236bd3f7628f3fe966b76c897c4
+```
+Catatan: Perintah ini akan mengembalikan semua file dalam kondisi pada nomer commit yang diberikan, namun bersifat temporer.
+
+## Membatalkan Semua Perubahan yang ada
+Jika kita ingin mengembalikan semua file ke suatu commit, kita bisa melakukannya dengan perintah:
+```
+git revert -n <nomer commit>
+```
+Contoh:
+```
+git revert -n ffdc9c7c44a9aefeea4db0fb7d0cfe8c87a67ac1
+```
+
+# Menggunakan Percabangan untuk Mencegah Konflik
+
+Bayangkan anda sedang bekerja dengan tim pada suatu repositori Git. Repositori ini dikerjakan secara bersama-sama.
+
+Kadang… akan terjadi konflik, karena kode yang kita tulis berbeda dengan yang lain.
+
+Misalnya, Si A menulis kode untuk fitur X dengan algoritma yang ia ketahui. Sedangkan si B menulis dengan algoritma yang berbeda.
+
+Lalu mereka melakukan commit, dan kode sumber jadi berantakan. Anggota tim yang lain menjadi pusing.
+
+Agar tidak terjadi hal yang seperti ini, kita harus membuat cabang (branch) tersendiri.
+
+Misalnya, si A akan mengerjakan fitur X, maka dia harus membuat cabang sendiri. Si A akan bebas melakukan apapun di cabangnya tanpa menggangu cabang utama (master).
+
+## Cara Membuat Cabang Baru
+
+Perintah untuk membuat cabang adalah git branch, kemudian diikuti dengan nama cabangnya.
+
+Contoh:
+```
+git branch fitur_register
+```
+
+Maka Git akan membuat cabang bernama fitur_register.
+
+![image](https://user-images.githubusercontent.com/68369091/174579060-14be2d64-baa0-4425-af89-579e39efe0ca.png)
+
+Sekarang setiap orang memiliki cabangnya masing-masing. Mereka bebas bereksperimen.
+
+Untuk melihat cabang apa saja yang ada di repositori, gunakan perintah git branch.
+
+Contoh:
+![image](https://user-images.githubusercontent.com/68369091/174579254-48a7931f-6a1b-4c43-a8c4-588feda6bb9c.png)
+
+Tanda bintang (*) artinya cabang yang sedang aktif atau Kita sedang berada di sana.
