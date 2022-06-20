@@ -78,13 +78,14 @@ Karena Nginx tidak memiliki native PHP seperti web server lain (XAMPP), kita but
 ```bash
 sudo apt-get install php-fpm php-mysql
 ```
+> Jika membutuhkan PHP versi 8 maka install `php8.0-fpm`
 
 Untuk meningkatkan keamanan web server, kita perlu merubah sebuah configurasi pada `/etc/php/7.0/fpm/php.ini`.
 
 ```bash
 sudo nano /etc/php/7.0/fpm/php.ini
 ```
-(versi php menyesuaikan yang telah di install, jika versi adalah `7.4` maka gunakan `/etc/php/7.4/fpm/php.ini`)
+> versi php menyesuaikan yang telah di install, jika versi adalah `7.4` maka gunakan `/etc/php/7.4/fpm/php.ini`
 
 pada konfigurasi tersebut kita akan merubah `cgi.fix_pathinfo=0` menjadi `cgi.fix_pathinfo=1`. Konfigurasi ini untuk mencegah pengguna untuk membuat PHP request pada file yang sebenarnya tidak ada.
 
