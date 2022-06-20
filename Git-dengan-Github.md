@@ -419,3 +419,231 @@ Cek lagi, apakah sekarang file login.html sudah ada?
 Ternyata ada. Yep! kita bisa mengambil kesimpulan, kalau perubahan pada cabang halaman_login tidak akan berpengaruh di cabang master.
 
 ## Menggabungkan Cabang
+Anggaplah kita sudah selesai membuat fitur login di cabang halaman_login. Sekarang kita ingin Menggabungkannya denga cabang master (utama).
+
+Pertama, kita harus pindah dulu ke cabang master.
+```
+git checkout master
+```
+Setelah itu, barulah kita bisa menggabungkan dengan perintah git merge.
+```
+git merge halaman_login
+```
+Sekarang lihat, file login.html sudah ada di cabang master.
+
+Hati-hati! kadang sering terjadi conflict/bentrok ketika menggabungkan cabang.
+
+## Mengatasi Conflict
+
+Bentrok biasanya terjadi jika ada dua orang yang mengedit file yang sama.
+
+Kenapa bisa begitu, ‘kan mereka sudah punya cabang masing-masing?
+
+Bisa jadi, di cabang yang mereka kerjakan ada file yang sama dengan cabang lain. Kemudian, saat digabungkan terjadi bentrok.
+
+Mengatasi bentrok adalah tugas dari pemilik atau pengelola repostiri. Dia harus bertindak adil, kode mana yang harus diambil.
+
+Biasanya akan ada proses diskusi dulu dalam mengambil keputusan.
+
+Baiklah, sekarang kita akan coba membuat bentrokan 😄.
+
+Pindah dulu ke branch halaman_login…
+```
+git checkout halaman_login
+```
+Setela itu, edit file index.html, karena file tersebut ada di kedua cabang yang akan kita gabungkan.
+
+Setelah itu, lakukan commit lagi:
+```
+git add .
+git commit -m "conflict time"
+```
+
+Selanjutnya pindah ke cabang master dan lakukan perubahan juga di cabang ini. Ubah file yang sama seperti di cabang halaman_login.
+
+Setelah itu, lakukan commit di cabang master
+```
+git add .
+git commit -m "conflict di cabang master"
+```
+Terakhir, coba gabungkan cabang halaman_login dengan cabang master, maka akan terjadi bentrok.
+
+![image](https://user-images.githubusercontent.com/68369091/174591061-7a4a85be-9482-4216-a4b8-ba099d41d011.png)
+
+Nah, kita disuruh perbaiki kode yang bentrok. Sekarang buka index.html dengan teks editor.
+
+![image](https://user-images.githubusercontent.com/68369091/174591159-78cc694d-8767-444b-be52-e7be1e7c7e8e.png)
+
+Kedua kode cabang dipisahkan dengan tanda ======. Sekarang.. tugas kita adalah memperbaikinya.
+
+Silahkan eliminasi salah satu dari kode tersebut.
+
+![image](https://user-images.githubusercontent.com/68369091/174591227-3ed4fba5-5837-4311-9c9b-0d0f68ebb8d7.png)
+
+Setelah itu lakukan commit untuk menyimpan perubahan ini.
+```
+git add index.html
+git commit -m "perbaiki konflik"
+```
+Bagus! bentrokan antar ormas programmer sudah beres.
+
+## Menghapus Cabang
+Cabang yang sudah mati atau tidak ada pengembangan lagi, sebaiknya dihapus.
+
+Agar repositori kita bersih dan rapi.
+
+Cara menghapus cabang, gunakan perintah git branch dengan argumen -d dan diikuti dengan nama cabangnya.
+
+Contoh:
+```
+git branch -d halaman_login
+```
+
+# Bekerja dengan Remote Repositori
+Pada proyek pengembangan software yang melibatkan banyak orang (tim), kita tidak hanya akan menyimpan sendiri repository proyeknya.
+
+Semua tim yang terlibat dalam pengkodean (coding) akan menyimpan repository lokal di komputernya masing-masing.
+
+Setelah itu, akan dilakukan penggabungan ke repository inti atau remote.
+
+Biasanya akan ada repository pusat atau untuk menyimpan source code yang sudah digabungkan (merge) dari beberapa orang.
+
+Bisa di server kantor atau bisa juga menggunakan layanan seperti Github, Gitlab, Bitbucket, dll.
+
+Github adalah layanan yang paling populer untuk menyimpan (hosting) repository secara remote. Banyak proyek open source tersimpan di sana.
+
+Kita akan menggunakan Github pada tutorial ini, pastikan kamu sudah memiliki akun Github.
+
+## Membuat Repository di Github
+Silahkan buka Github, kemudian buat sebuah repository dengan nama belajar-git seperti berikut ini.
+
+Maka sekarang kita punya repository kosong di Github.
+
+![image](https://user-images.githubusercontent.com/68369091/174593783-f0429e0a-723b-49e2-aef1-82d01ada9b89.png)
+
+Jangan diapa-apakan dulu.
+
+Silahkan buka kembali repository lokal yang pernah kita buat, yaitu project-01.
+
+Kita akan upload ke Github.
+
+## Menambahkan dan Menghapus Remote
+Sebelum kita bisa upload semua revisi yang ada di repository lokal, kita harus menambahkan remote-nya terlebih dahulu.
+
+Remote dapat kita tambahkan dengan perintah seperti ini:
+```
+git remote add https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022.git
+```
+
+Ada dua pilihan URL remote yang bisa kita berikan:
+
+Melalui HTTPS:
+```
+https://github.com/pisang/project-01.git
+```
+dan melalui SSH:
+```
+git@github.com:pisang/project-01.git
+```
+Apa bedanya?
+
+Kalau kita menggunakan HTTPS, maka kita akan diminta password setiap kali melakukan push.
+
+Sedangkan yang menggunakan SSH, kita tidak akan diminta password. Namun, kita harus melakukan konfigurasi SSH Key terlebih dahulu.
+
+Terserah mau menggunakan yang mana
+
+Maka perintah untuk menambahkan remotenya akan menjadi seperti ini:
+```
+git remote add origin git@github.com:pisang/project-01.git
+```
+Setelah itu, silahkan ketik perintah git remote -v untuk melihat remote apa saja yang sudah ditambahkan.
+
+![image](https://user-images.githubusercontent.com/68369091/174594298-559d6a75-ea7b-463a-a2cf-067de3359ca4.png)
+
+Bagus, sekarang kita sudah menambahkan remote di dalam repository lokal.
+
+Selanjutnya kita bisa melakukan push atau mengirim revisi ke repository remote (Github).
+
+## Mengirim Revisi ke Remote Repository
+Perintah yang kita gunakan untuk mengirim revisi ke repository remote adalah git push.
+```
+git push origin master
+```
+
+- github adalah nama remote.
+- master adalah nama cabang tujuan.
+
+Mari kita coba…
+
+Pastikan repository lokal kita sudah memiliki remote.
+
+![image](https://user-images.githubusercontent.com/68369091/174594733-be7393fa-118c-484f-9297-0d6d518ff1d4.png)
+
+Berhasil!
+
+Setelah itu lakukan beberapa revisi atau commit.
+```
+git add .
+git commit -m "menambahkan beberapa revisi"
+```
+
+Maka tinggal kita kirim saja dengan perintah git push github master.
+
+Jika muncul seperti ini, artinya push sukses dilakukan.
+
+Sekarang liat Github, pasti semuanya sudah ter-upload ke sana.
+
+![image](https://user-images.githubusercontent.com/68369091/174594926-7b9b5bb6-8406-4ff5-9d1a-4cb2d4666f89.png)
+
+## Mengambil Revisi dari Remote Repository
+Saat kita bekerja dengan repository yang memiliki banyak kontributor, kita seharusnya mengambil dulu revisi terbaru dari repository inti agar tidak bentrok.
+
+Misalnya begini.
+
+Pada repository remote ada kontributor lain yang sudah menambahkan dan merubah sesuatu di sana.
+
+Maka kita harus mengambil perubahan tersebut, agar repository lokal kita tetap ter-update atau sama persis seperti repository remote.
+
+Ada dua perintah untuk mengambil revisi dari repository remote:
+
+- git fetch [nama remote] [nama cabang]
+- git pull [nama remote] [nama cabang]
+
+Apa perbedaanya?
+
+Perintah git fetch hanya akan mengambil revisi (commit) saja dan tidak langsung melakukan penggabungan (merge) terhadap repository lokal.
+
+Sedangkan git pull akan mengambil revisi (commit) dan langsung melakukan penggabungan (merge) terhadap repository lokal.
+
+Terus kita harus pakai yang mana?
+
+Tergantung dari situasi dan kondisi.
+
+Bila kita sudah membuat perubahan di repository lokal, maka sebaiknya menggunakan git fetch agar perubahan yang kita lakukan tidak hilang.
+
+Namun, bila kita tidak pernah melakukan perubahan apapun dan ingin mengambil versi terakhir dari repository remote, maka gunakanlah git pull.
+
+## Clone Remote Repository
+Clone repository bisa kita bilang seperti copy repository dari remote ke lokal.
+
+Perintah untuk melakukan clone adalah git clone.
+```
+git clone https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022.git [nama dir]
+```
+Keterangan:
+
+https://... adalah URL repository remote, kita juga bisa menggunakan SSH.
+[nama dir] (opsional) adalah nama direktory yang akan dibuat. Jika kita tidak berikan nama direktori, maka akan otomatis menggunakan nama repository.
+Mari kita coba…
+
+Lakukan clone.
+```
+git clone https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022.git
+```
+Maka akan ada direktori baru di sana.
+
+![image](https://user-images.githubusercontent.com/68369091/174595504-9badecb6-7b31-4872-90ca-dbc558cef676.png)
+
+![image](https://user-images.githubusercontent.com/68369091/174595530-8018bf93-4a67-4584-9031-d069fbfee785.png)
+
