@@ -78,23 +78,23 @@ Karena Nginx tidak memiliki native PHP seperti web server lain (XAMPP), kita but
 ```bash
 sudo apt-get install php-fpm php-mysql
 ```
-> Jika membutuhkan PHP versi 8 maka install `php8.0-fpm`
+> Jika membutuhkan PHP versi 8 maka install `php8.0-fpm` dan `php8.0-mysql`
 
-Untuk meningkatkan keamanan web server, kita perlu merubah sebuah configurasi pada `/etc/php/7.0/fpm/php.ini`.
+Untuk meningkatkan keamanan web server, kita perlu merubah sebuah configurasi pada `/etc/php/7.4/fpm/php.ini`.
 
 ```bash
-sudo nano /etc/php/7.0/fpm/php.ini
+sudo nano /etc/php/7.4/fpm/php.ini
 ```
-> versi php menyesuaikan yang telah di install, jika versi adalah `7.4` maka gunakan `/etc/php/7.4/fpm/php.ini`
+> versi php menyesuaikan yang telah di install, jika versi adalah `8.0` maka gunakan `/etc/php/8.0/fpm/php.ini`
 
 pada konfigurasi tersebut kita akan merubah `cgi.fix_pathinfo=0` menjadi `cgi.fix_pathinfo=1`. Konfigurasi ini untuk mencegah pengguna untuk membuat PHP request pada file yang sebenarnya tidak ada.
 
 selanjutnya hanya perlu melakukan restart PHP menggunakan 
 
 ```bash
-sudo systemctl restart php7.0-fpm
+sudo systemctl restart php7.4-fpm
 ```
-(versi php menyesuaikan yang telah di install, jika versi adalah `7.4` maka gunakan `php7.4-fpm`)
+> versi php menyesuaikan yang telah di install, jika versi adalah `8.0` maka gunakan `php8.0-fpm`
 
 ### Konfigurasi Nginx untuk menggunakan PHP
 
@@ -128,9 +128,10 @@ Beberapa perubahan yang perlu dilakukan:
 ```
  location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php7.0-fpm.sock;
+        fastcgi_pass unix:/run/php/php7.4-fpm.sock;
     }
 ```
+> Sesuaikan versi PHP
 - Uncomment bagian file yang memblokir file `.htaccess` diserve kepada pengunjung.
 ```
 location ~ /\.ht {
@@ -187,11 +188,12 @@ Jika berhasil, halaman akan menampilkan deskripsi versi PHP yang berhasil diinst
 
 Untuk menjalankan aplikasi laravel, akan membutuhkan beberapa package tambahan yaitu:
 - composer : PHP Depedency Manager
-- php7.0-mbstring : PHP Extension to handle multi-byte string
+- php7.4-mbstring : PHP Extension to handle multi-byte string
 - php7.4-xml : PHP Extension to handle XML
 - unzip : handle zip files
 
 ```
+> Sesuaikan versi PHP
 sudo apt-get install php7.4-mbstring php7.4-xml composer unzip
 ```
 
