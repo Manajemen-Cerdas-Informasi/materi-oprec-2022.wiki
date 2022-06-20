@@ -1,5 +1,6 @@
   * [Home](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki)
   * [Git](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Git-dengan-Github)
+    * [Latihan Git](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Latihan-Git)
   * [Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel)
     * [Apa itu laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel#apa-itu-laravel)
   * [Interactive Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Interactive-Laravel)
