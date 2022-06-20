@@ -380,3 +380,42 @@ Contoh:
 ![image](https://user-images.githubusercontent.com/68369091/174579254-48a7931f-6a1b-4c43-a8c4-588feda6bb9c.png)
 
 Tanda bintang (*) artinya cabang yang sedang aktif atau Kita sedang berada di sana.
+
+## Contoh
+
+Pada repositori, buatlah sebuah cabang baru.
+```
+git branch halaman_login
+```
+Setelah itu, pindah ke cabang yang baru saja kita buat dengan perintah:
+```
+git checkout halaman_login
+```
+Lalu tambahkan file login.html, isinya terserah anda.
+
+![image](https://user-images.githubusercontent.com/68369091/174580492-faa9f5e5-542e-42df-95b9-15da9d6a29de.png)
+
+Kita sudah menambahkan file login.html. Selanjutnya kita lakukan commit.
+```
+git add login.html
+git commit -m "membuat file login.html"
+```
+Bagus! revisi kita pada cabang halaman_login sudah disimpan. Sekarang coba kembali ke cabang master.
+```
+git checkout master
+```
+Apakah anda menemukan file login.html?
+
+Pasti tidak!
+
+Sekarang kembali lagi ke cabang halaman_login.
+```
+git checkout halaman_login
+```
+Cek lagi, apakah sekarang file login.html sudah ada?
+
+![image](https://user-images.githubusercontent.com/68369091/174580635-e07ead61-d312-4a0d-870a-1bd86ba1631e.png)
+
+Ternyata ada. Yep! kita bisa mengambil kesimpulan, kalau perubahan pada cabang halaman_login tidak akan berpengaruh di cabang master.
+
+## Menggabungkan Cabang
