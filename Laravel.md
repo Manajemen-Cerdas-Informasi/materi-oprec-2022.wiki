@@ -21,12 +21,14 @@ Route::get('/penulis', function () {
             "penname" => "J. K. Rowling or Robert Galbraith",
             "born" => "Gloucestershire, 31 July 1965", 
         ],
+
         [
             "name" => "Pramoedya Ananta Toer",
             "penname" => "Pramoedya Ananta Toer",
             "born" => "Blora, 6 February 1925",
         ]
     ];
+
     return view('penulis', [
         "title" => "Penulis",
         "authors" => $authors
@@ -45,6 +47,7 @@ Route::get('/', function () {
             "tahun_terbit" => "1997",
             "isbn" => "0-7475-3269-9",
         ],
+
         [
             "judul" => "Bumi Manusia",
             "slug" => "bumi-manusia",
@@ -54,6 +57,7 @@ Route::get('/', function () {
             "isbn" => "9799731232",    
         ],
     ];
+
     return View::make('daftarbuku')
                 ->with('title', 'Daftar Buku')
                 ->with('books', $daftar_buku);
@@ -61,7 +65,7 @@ Route::get('/', function () {
 ```
 - Menggunakan fungsi `compact` PHP
 
-Fungsi ini membuat array yang mengandung variable dan nilai dari variable itu.
+Fungsi ini membuat array yang mengandung variabel dan nilai dari variabel itu.
 ```ruby
 Route::get('lists/{slug}', function($slug) {
     $daftar_buku = [
@@ -73,6 +77,7 @@ Route::get('lists/{slug}', function($slug) {
             "tahun_terbit" => "1997",
             "isbn" => "0-7475-3269-9",
         ],
+
         [
             "judul" => "Bumi Manusia",
             "slug" => "bumi-manusia",
@@ -82,12 +87,15 @@ Route::get('lists/{slug}', function($slug) {
             "isbn" => "9799731232",
         ],
     ];
+
     $store_book = [];
-    foreach($daftar_buku as $b){
-        if($b["slug"] === $slug){
+    
+    foreach($daftar_buku as $b) {
+        if ($b["slug"] == $slug) {
             $store_book = $b;
         }
     }
+
     $title = "Detail Buku";
     $book = $store_book;
     
