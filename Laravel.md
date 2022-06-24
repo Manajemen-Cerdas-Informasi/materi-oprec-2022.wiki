@@ -1,4 +1,21 @@
-## Apa itu laravel?
+# Apa itu Laravel?
+
+Laravel adalah sebuah framework PHP. Untuk bisa memahami ini maka kita harus membahas terlebih dahulu apa yang dimaksud dengan framework. Secara sederhana, framework adalah kumpulan kode program siap pakai dengan aturan penulisan tertentu yang bertujuan untuk memudahkan serta mempercepat pembuatan aplikasi. Lebih spesifik lagi, PHP framework adalah framework yang dibuat menggunakan bahasa pemrograman PHP.
+
+Tujuan utama kenapa menggunakan framework adalah untuk mempercepat pembuatan aplikasi, karena di dalam framework sudah tersedia berbagai fitur siap pakai. Kita tinggal menggunakan fitur ini tanpa perlu membuat semuanya dari nol. Selain itu aturan penulisan di framework akan memaksa kita menggunakan cara penulisan yang baik (mengikuti standar best practice).
+
+## Instalasi Laravel
+
+Beberapa requirement yang dibutuhkan untuk instalasi Laravel:
+- **XAMPP**
+<img src="https://user-images.githubusercontent.com/37539546/175508808-986e4039-9496-432f-a1a1-e251dcd32c15.png" width=600>
+
+Karena di sini memakai Laravel 8, maka XAMPP yang digunakan harus versi 7.3 ke atas.
+
+- **Composer**
+<img src="https://user-images.githubusercontent.com/37539546/175509918-8c81792b-d6f2-4182-8ef4-4f411f363411.png" width=600>
+
+Composer adalah aplikasi package manager untuk menginstall berbagai file PHP, terutama library dan framework PHP. Kita dapat mengambil file installer dari web resminya di [getcomposer.org](https://getcomposer.org/).
 
 ## A. View
 
