@@ -57,7 +57,41 @@ Di folder project Laravel nanti akan ada beberapa sub-folder lagi, yaitu:
 9. **Test**: berisi file untuk proses testing seperti PHPUnit.
 10. **Vendor**: berisi berbagai file internal framework Laravel. Di sinilah semua library dependency Laravel berada.
 
-## A. View
+## A. Controller
+
+Controller adalah tempat dimana kita akan banyak menghabiskan waktu dalam penulisan kode program, karena di sinilah alur logika program dibuat. Controller berada di pusat MVC. Pada saat user mengetik sebuah alamat di web browser, route akan membaca alamat tersebut dan (idealnya) memanggil controller yang sesuai. Apabila butuh mengambil data dari database, controller akan mengakses model. Hasil dari model dikembalikan ke controller yang bisa diolah lebih lanjut untuk kemudian dikirim ke view. Sesampainya di view, data tinggal ditampilkan ke web browser. Di bawah ini contoh controller menggunakan anonymous function untuk mengembalikan fungsi `view()` pada `routes/web.php`.
+
+```php
+Route::get('/', function () {
+    return view('welcome');
+});
+```
+
+Kita juga bisa memanggil controller dengan format berikut.
+```php
+Route::get('/', [PageController::class,'index']);
+```
+
+Dengan penulisan ini, maka ketika alamat [http://localhost:8000/](http://localhost:8000/) diakses, route akan menjalankan method `index()` milik PageController.
+
+Di dalam folder `App/Http/Controllers` sudah ada 1 file bernama Controller.php. File Controller.php merupakan file induk dari semua controller yang akan dibuat. Berikut isi dari file ini:
+```php
+<?php
+    namespace App\Http\Controllers;
+    use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+    use Illuminate\Foundation\Bus\DispatchesJobs;
+    use Illuminate\Foundation\Validation\ValidatesRequests;
+    use Illuminate\Routing\Controller as BaseController;
+    
+    class Controller extends BaseController
+    {
+        use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+    }
+```
+
+Di baris 3 terdapat deklarasi namespace, yang artinya file Controller.php berada di dalam namespace `App\Http\Controllers`. Di baris 5 – 8 berisi pemanggilan 4 class menggunakan keyword use. Lanjut ke baris 10 – 13, terdapat kode untuk membuat class Controller yang di-extends dari class BaseController.
+
+## B. View
 
 Untuk mempermudah perawatan suatu aplikasi, biasanya terdapat pemisahan terhadap bagian logika bisnis dan juga bagian presentasi atau bagian yang ditampilkan ke pengguna. Pada Laravel, untuk bagian presentasi ini ditangani oleh View. Sebenarnya kita bisa saja langsung menuliskan kode HTML pada route ataupun controller, namun hal ini akan membuat perawatan aplikasi menjadi semakin sulit. View pada Laravel ini biasanya disimpan di folder `resource/views`, dan biasanya berisi kode HTML.
 
@@ -159,7 +193,7 @@ Route::get('lists/{slug}', function($slug) {
     return view('book.detail', compact('title', 'book'));
 });
 ```
-## B. Blade Component
+## C. Blade Component
 
 Blade adalah fitur yang disediakan Laravel untuk proses templating sederhana. Fitur ini sangat bermanfaat dalam proses pengembangan tampilan halaman web. Tidak seperti fitur templating PHP populer lainnya, Blade tidak membatasi pemrogram untuk menggunakan kode PHP biasa dalam membuat kode untuk tampilan. Semua tampilan Blade dikompilasi ke dalam kode PHP biasa dan kemudian disimpan dalam cache hingga diubah, yang berarti Blade pada dasarnya tidak menambahkan beban atau overhead pada saat aplikasi dijalankan. File tampilan blade menggunakan ekstensi file `.blade.php` dan biasanya disimpan di direktori `resources/views`. 
 
