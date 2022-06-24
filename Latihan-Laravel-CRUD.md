@@ -9,3 +9,4 @@ Repo tersebut selanjutnya akan digunakan untuk pengerjaan final project oprec ca
    * Update data pada database
    * Menghapus data dari database
 4. Lengkapi dokumentasi dari fitur yang dibuat pada README.md (screenshot dan penjelasan fitur)
+5. Push perubahan yang dilakukan
