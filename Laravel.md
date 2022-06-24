@@ -325,7 +325,7 @@ php artisan make:controller UserController
 ```
 
 ## D. Query Builder
-Query builder adalah interface khusus yang disediakan Laravel untuk mengakses database. Berbeda dengan raw query dimana kita menulis langsung perintah query SQL, di dalam query builder perintah SQL ini diakses menggunakan method. Artinya, kita tidak menulis langsung perintah SQL, tapi hanya memanggil method-method saja. Sebagai contoh fungsi insert pada `MahasiswaController`:
+Query builder adalah interface khusus yang disediakan Laravel untuk mengakses database. Berbeda dengan raw query ketika kita menulis langsung perintah query SQL, di dalam query builder perintah SQL ini diakses menggunakan method. Artinya, kita tidak menulis langsung perintah SQL, tapi hanya memanggil method-method saja. Sebagai contoh fungsi insert pada `MahasiswaController`:
 
 ```php
 <?php
@@ -353,3 +353,37 @@ Query builder adalah interface khusus yang disediakan Laravel untuk mengakses da
 ```
 
 Selain untuk menginput data, Query Builder juga dapat digunakan untuk meng-update data, menghapus data, dan menampilkan data.
+
+## E. Model Eloquent
+
+Eloquent ORM adalah cara pengaksesan database ketika setiap baris tabel dianggap sebagai sebuah object. Kata ORM sendiri merupakan singkatan dari Object-rRelational Mapping, yakni sebuah teknik programming untuk mengkonversi data ke dalam bentuk object. Eloquent ORM memerlukan Model untuk proses konversi data tabel menjadi object. Object inilah yang nantinya akan kita akses dari dalam Controller. Sama seperti pembuatan berbagai file di Laravel, tersedia perintah php artisan untuk membuat Model. Berikut format dasar perintah yang digunakan:
+
+```
+php artisan make:model Mahasiswa
+```
+
+Sebelumnya, kita perlu untuk membuat tabel mahasiswas pada bagian migration.
+```php
+Schema::create('mahasiswas', function (Blueprint $table) {
+    $table->id();
+    $table->char('nim', 8)->unique();
+    $table->string('nama');
+    $table->date('tanggal_lahir');
+    $table->decimal('ipk', 3,2)->default(1.00);
+    $table->timestamps();
+});
+```
+
+Perlu diingat nama model harus berpasangan dengan nama tabel namun dalam bentuk tunggal (singular). Misalnya, jika kita membuat tabel mahasiswa, maka nama modelnya adalah Mahasiswa. Kemudian, berikut isi dari file model Mahasiswa.php yang di-generate Laravel:
+```php
+<?
+    namespace App\Models;
+
+    use Illuminate\Database\Eloquent\Factories\HasFactory;
+    use Illuminate\Database\Eloquent\Model;
+
+    class Mahasiswa extends Model
+    {
+        use HasFactory;
+    }
+```
