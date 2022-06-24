@@ -5,7 +5,7 @@ Laravel adalah sebuah framework PHP. Untuk bisa memahami ini maka kita harus mem
 Tujuan utama kenapa menggunakan framework adalah untuk mempercepat pembuatan aplikasi, karena di dalam framework sudah tersedia berbagai fitur siap pakai. Kita tinggal menggunakan fitur ini tanpa perlu membuat semuanya dari nol. Selain itu aturan penulisan di framework akan memaksa kita menggunakan cara penulisan yang baik (mengikuti standar best practice). Dengan menggunakan framework, ibaratnya kita memanfaatkan keahlian ribuan programmer
 yang sudah lebih dahulu memikirkan apa yang harus dibuat dan bagaimana cara terbaik untuk membuatnya.
 
-Framework PHP selain Laravel: Code Igniter, Symfony, Yii, Zend
+Framework PHP selain Laravel: **Code Igniter**, **Symfony**, **Yii**, **Zend**
 
 ## Instalasi Laravel
 
@@ -34,6 +34,28 @@ Perlu diketahui Laravel memakai arsitektur **MVC (Model-View-Controller)** sebag
 - Panah 2: pengambilan data dari database (jika diperlukan), Controller akan memanggil Model
 - Panah 3: setelah data dari Model diterima kembali oleh Controller, Controller meneruskan ke View
 - Panah 4: pemrosesan data sebagai kode HTML & CSS di dalam View
+
+## Folder Instalasi Laravel
+
+Kalian bisa masuk pada folder **xampp** -> **htdocs**. Kemudian buat folder baru berisi project Laravel dengan menggunakan command berikut:
+
+```
+composer create-project --prefer-dist laravel/laravel="^8.0" coba01
+```
+
+Untuk penamaan folder bisa diganti sesuka hati.
+
+Di folder project Laravel nanti akan ada beberapa sub-folder lagi, yaitu:
+1. **App**: berisi berbagai file untuk aplikasi yang akan di bangun. Dalam folder inilah nantinya kita membuat Controller dan Model.
+2. **Bootstrap**: berisi file app.php yang berfungsi sebagai bootstrap atau file pengaturan awal dari Laravel. Selain itu terdapat juga folder cache untuk meningkatkan performa aplikasi. Sebagai info tambahan, nama folder ini tidak ada kaitannya dengan framework CSS Bootstrap.
+3. **Config**: berisi berbagai file konfigurasi Laravel. Folder ini cukup sering kita akses karena di sinilah berbagai pengaturan Laravel tersimpan.
+4. **Database**: berisi folder dan file yang 'mengurusi' database seperti migrations, factories, dan seeds.
+5. **Public**: berisi file index.php sebagai file awal dari semua request ke aplikasi Laravel. File index.php inilah yang nanti memanggil berbagai file-file lain. Namun kita tidak akan meng-edit file index.php ini secara langsung.
+6. **Resource**: berisi file resource 'mentah' seperti file CSS dan JavaScript. Di sini juga nantinya kita membuat view.
+7. **Routes**: berisi file yang akan menangani proses routing.
+8. **Storage**: berisi tempat penyimpanan file yang di generate oleh Laraval, seperti file log. Jika kita membuat form upload, file tersebut juga bisa disimpan di sini.
+9. **Test**: berisi file untuk proses testing seperti PHPUnit.
+10. **Vendor**: berisi berbagai file internal framework Laravel. Di sinilah semua library dependency Laravel berada.
 
 ## A. View
 
