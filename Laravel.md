@@ -356,7 +356,7 @@ Selain untuk menginput data, Query Builder juga dapat digunakan untuk meng-updat
 
 ## E. Model Eloquent
 
-Eloquent ORM adalah cara pengaksesan database ketika setiap baris tabel dianggap sebagai sebuah object. Kata ORM sendiri merupakan singkatan dari Object-rRelational Mapping, yakni sebuah teknik programming untuk mengkonversi data ke dalam bentuk object. Eloquent ORM memerlukan Model untuk proses konversi data tabel menjadi object. Object inilah yang nantinya akan kita akses dari dalam Controller. Sama seperti pembuatan berbagai file di Laravel, tersedia perintah php artisan untuk membuat Model. Berikut format dasar perintah yang digunakan:
+Eloquent ORM adalah cara pengaksesan database ketika setiap baris tabel dianggap sebagai sebuah object. Kata ORM sendiri merupakan singkatan dari Object-Relational Mapping, yakni sebuah teknik programming untuk mengkonversi data ke dalam bentuk object. Eloquent ORM memerlukan Model untuk proses konversi data tabel menjadi object. Object inilah yang nantinya akan kita akses dari dalam Controller. Sama seperti pembuatan berbagai file di Laravel, tersedia perintah php artisan untuk membuat Model. Berikut format dasar perintah yang digunakan:
 
 ```
 php artisan make:model Mahasiswa
