@@ -57,46 +57,7 @@ Di folder project Laravel nanti akan ada beberapa sub-folder lagi, yaitu:
 9. **Test**: berisi file untuk proses testing seperti PHPUnit.
 10. **Vendor**: berisi berbagai file internal framework Laravel. Di sinilah semua library dependency Laravel berada.
 
-## A. Controller
-
-Controller adalah tempat dimana kita akan banyak menghabiskan waktu dalam penulisan kode program, karena di sinilah alur logika program dibuat. Controller berada di pusat MVC. Pada saat user mengetik sebuah alamat di web browser, route akan membaca alamat tersebut dan (idealnya) memanggil controller yang sesuai. Apabila butuh mengambil data dari database, controller akan mengakses model. Hasil dari model dikembalikan ke controller yang bisa diolah lebih lanjut untuk kemudian dikirim ke view. Sesampainya di view, data tinggal ditampilkan ke web browser. Di bawah ini contoh controller menggunakan anonymous function untuk mengembalikan fungsi `view()` pada `routes/web.php`.
-
-```php
-Route::get('/', function () {
-    return view('welcome');
-});
-```
-
-Kita juga bisa memanggil controller dengan format berikut.
-```php
-Route::get('/', [PageController::class,'index']);
-```
-
-Dengan penulisan ini, maka ketika alamat [http://localhost:8000/](http://localhost:8000/) diakses, route akan menjalankan method `index()` milik PageController.
-
-Di dalam folder `App/Http/Controllers` sudah ada 1 file bernama Controller.php. File Controller.php merupakan file induk dari semua controller yang akan dibuat. Berikut isi dari file ini:
-```php
-<?php
-    namespace App\Http\Controllers;
-    use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-    use Illuminate\Foundation\Bus\DispatchesJobs;
-    use Illuminate\Foundation\Validation\ValidatesRequests;
-    use Illuminate\Routing\Controller as BaseController;
-    
-    class Controller extends BaseController
-    {
-        use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
-    }
-```
-
-Di baris 3 terdapat deklarasi namespace, yang artinya file Controller.php berada di dalam namespace `App\Http\Controllers`. Di baris 5 – 8 berisi pemanggilan 4 class menggunakan keyword use. Lanjut ke baris 10 – 13, terdapat kode untuk membuat class Controller yang di-extends dari class BaseController.
-
-Kita bisa membuat Controller secara manual ataupun menggunakan fitur **php artisan**.
-```
-php artisan make:controller UserController
-```
-
-## B. View
+## A. View
 
 Untuk mempermudah perawatan suatu aplikasi, biasanya terdapat pemisahan terhadap bagian logika bisnis dan juga bagian presentasi atau bagian yang ditampilkan ke pengguna. Pada Laravel, untuk bagian presentasi ini ditangani oleh View. Sebenarnya kita bisa saja langsung menuliskan kode HTML pada route ataupun controller, namun hal ini akan membuat perawatan aplikasi menjadi semakin sulit. View pada Laravel ini biasanya disimpan di folder `resource/views`, dan biasanya berisi kode HTML.
 
@@ -198,7 +159,7 @@ Route::get('lists/{slug}', function($slug) {
     return view('book.detail', compact('title', 'book'));
 });
 ```
-## C. Blade Component
+## B. Blade Component
 
 Blade adalah fitur yang disediakan Laravel untuk proses templating sederhana. Fitur ini sangat bermanfaat dalam proses pengembangan tampilan halaman web. Tidak seperti fitur templating PHP populer lainnya, Blade tidak membatasi pemrogram untuk menggunakan kode PHP biasa dalam membuat kode untuk tampilan. Semua tampilan Blade dikompilasi ke dalam kode PHP biasa dan kemudian disimpan dalam cache hingga diubah, yang berarti Blade pada dasarnya tidak menambahkan beban atau overhead pada saat aplikasi dijalankan. File tampilan blade menggunakan ekstensi file `.blade.php` dan biasanya disimpan di direktori `resources/views`. 
 
@@ -323,3 +284,72 @@ Untuk menampilkan conponent yang telah kita buat, kita cukup memanggilnya pada f
 @endsection
 ```
 Tidak lupa pula, untuk menampilkan data yang telah di passing dengan menggunakan syntax `:propertyname`. Pada kode tersebut, data `title` dan `editors` dapat dinamis, tergantung value pada variabel tersebut yang sebelumnya telah di-setting pada route.
+
+## C. Controller
+
+Controller adalah tempat dimana kita akan banyak menghabiskan waktu dalam penulisan kode program, karena di sinilah alur logika program dibuat. Controller berada di pusat MVC. Pada saat user mengetik sebuah alamat di web browser, route akan membaca alamat tersebut dan (idealnya) memanggil controller yang sesuai. Apabila butuh mengambil data dari database, controller akan mengakses model. Hasil dari model dikembalikan ke controller yang bisa diolah lebih lanjut untuk kemudian dikirim ke view. Sesampainya di view, data tinggal ditampilkan ke web browser. Di bawah ini contoh akses controller menggunakan anonymous function untuk mengembalikan fungsi `view()` pada `routes/web.php`.
+
+```php
+Route::get('/', function () {
+    return view('welcome');
+});
+```
+
+Kita juga bisa memanggil controller dengan format berikut.
+```php
+Route::get('/', [PageController::class,'index']);
+```
+
+Dengan penulisan ini, maka ketika alamat [http://localhost:8000/](http://localhost:8000/) diakses, route akan menjalankan method `index()` milik PageController.
+
+Di dalam folder `App/Http/Controllers` sudah ada 1 file bernama Controller.php. File Controller.php merupakan file induk dari semua controller yang akan dibuat. Berikut isi dari file ini:
+```php
+<?php
+    namespace App\Http\Controllers;
+    use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+    use Illuminate\Foundation\Bus\DispatchesJobs;
+    use Illuminate\Foundation\Validation\ValidatesRequests;
+    use Illuminate\Routing\Controller as BaseController;
+    
+    class Controller extends BaseController
+    {
+        use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+    }
+```
+
+Di baris 3 terdapat deklarasi namespace, yang artinya file Controller.php berada di dalam namespace `App\Http\Controllers`. Di baris 5 – 8 berisi pemanggilan 4 class menggunakan keyword use. Lanjut ke baris 10 – 13, terdapat kode untuk membuat class Controller yang di-extends dari class BaseController.
+
+Kita bisa membuat Controller secara manual ataupun menggunakan fitur **php artisan**.
+```
+php artisan make:controller UserController
+```
+
+## D. Query Builder
+Query builder adalah interface khusus yang disediakan Laravel untuk mengakses database. Berbeda dengan raw query dimana kita menulis langsung perintah query SQL, di dalam query builder perintah SQL ini diakses menggunakan method. Artinya, kita tidak menulis langsung perintah SQL, tapi hanya memanggil method-method saja. Sebagai contoh fungsi insert pada `MahasiswaController`:
+
+```php
+<?php
+    namespace App\Http\Controllers;
+    use Illuminate\Http\Request;
+    use Illuminate\Support\Facades\DB;
+
+    class MahasiswaController extends Controller
+    {
+        public function insert() {
+            $result = DB::table('mahasiswas')->insert(
+                [
+                    'nim' => '19003036',
+                    'nama' => 'Sari Citra Lestari',
+                    'tanggal_lahir' => '2001-12-31',
+                    'ipk' => 3.5,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
+
+           dump($result);
+    }
+}
+```
+
+Selain untuk menginput data, Query Builder juga dapat digunakan untuk meng-update data, menghapus data, dan menampilkan data.
