@@ -3,6 +3,7 @@
     * [Latihan Git](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Latihan-Git)
   * [Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel)
     * [Apa itu laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel#apa-itu-laravel)
+    * [Latihan Laravel CRUD]()
   * [Interactive Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Interactive-Laravel)
   * [Deployment](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment)
     * [Membuat VPS di Digital Ocean](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment#membuat-virtual-private-server-di-digital-ocean)
