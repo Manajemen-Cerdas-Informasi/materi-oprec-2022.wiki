@@ -91,6 +91,11 @@ Di dalam folder `App/Http/Controllers` sudah ada 1 file bernama Controller.php. 
 
 Di baris 3 terdapat deklarasi namespace, yang artinya file Controller.php berada di dalam namespace `App\Http\Controllers`. Di baris 5 – 8 berisi pemanggilan 4 class menggunakan keyword use. Lanjut ke baris 10 – 13, terdapat kode untuk membuat class Controller yang di-extends dari class BaseController.
 
+Kita bisa membuat Controller secara manual ataupun menggunakan fitur **php artisan**.
+```
+php artisan make:controller UserController
+```
+
 ## B. View
 
 Untuk mempermudah perawatan suatu aplikasi, biasanya terdapat pemisahan terhadap bagian logika bisnis dan juga bagian presentasi atau bagian yang ditampilkan ke pengguna. Pada Laravel, untuk bagian presentasi ini ditangani oleh View. Sebenarnya kita bisa saja langsung menuliskan kode HTML pada route ataupun controller, namun hal ini akan membuat perawatan aplikasi menjadi semakin sulit. View pada Laravel ini biasanya disimpan di folder `resource/views`, dan biasanya berisi kode HTML.
