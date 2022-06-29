@@ -64,7 +64,7 @@ Status yang dikirimkan dari server API ke REST client. Dalam komunikasi antar me
 <img src="https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/blob/main/img/status-code.png" width=500>
 </p>
 
-### RESTful API
+## RESTful API
 Web service yang berbasis arsitektur REST kemudian dikenal sebagai RESTful web services. Layanan web ini menggunakan metode HTTP untuk menerapkan konsep arsitektur REST.
 
 ### Cara Kerja RESTful API
@@ -78,7 +78,7 @@ Komponen dari HTTP Request:
  * Request Body, konten dari data.
 
 Contoh HTTP Request
-```json
+```
 POST /v1/users/5303d74c64f66366f00cb9b2a94f3251bf5/posts HTTP/1.1
 Host: api.medium.com
 Authorization: Bearer 181d415f34379af07b2c11d144dfbe35d
@@ -103,7 +103,7 @@ Komponen dari HTTP Response:
 * Response Body, konten dari data yang diberikan.
 
 Contoh HTTP Response:
-```json
+```
 HTTP/1.1 201 OK
 Content-Type: application/json; charset=utf-8
 
