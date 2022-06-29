@@ -126,7 +126,7 @@ Content-Type: application/json; charset=utf-8
 ## Laravel API
 
 ## Latihan Laravel API
-
+Implementasikan RESTful API pada aplikasi yang kalian buat sebelumnya. Boleh menggunakan public API jika ingin diintegrasikan ke sistem lain.
 
 ## Referensi
 * https://www.altexsoft.com/blog/engineering/what-is-api-definition-types-specifications-documentation/
