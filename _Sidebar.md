@@ -9,7 +9,7 @@
     * [View](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel#b-view)
     * [Blade Component](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel#c-blade-component)
     * [Latihan Laravel CRUD](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Latihan-Laravel-CRUD)
-  * [Interactive Laravel](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Interactive-Laravel)
+  * [Laravel API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Interactive-Laravel)
   * [Deployment](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment)
     * [Membuat VPS di Digital Ocean](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment#membuat-virtual-private-server-di-digital-ocean)
     * [Deploy Aplikasi Laravel di VPS](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment#deploy-aplikasi-laravel-menggunakan-virtual-private-server)
