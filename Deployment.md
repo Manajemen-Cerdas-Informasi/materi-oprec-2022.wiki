@@ -80,6 +80,12 @@ sudo apt-get install php-fpm php-mysql
 ```
 > Jika membutuhkan PHP versi 8 maka install `php8.0-fpm` dan `php8.0-mysql`
 
+Jika module untuk php versi 8 tidak ditemukan, tambahkan repository ubuntu dibawah ini terlebih dahulu
+```
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get update
+```
+
 Untuk meningkatkan keamanan web server, kita perlu merubah sebuah configurasi pada `/etc/php/7.4/fpm/php.ini`.
 
 ```bash
@@ -193,9 +199,10 @@ Untuk menjalankan aplikasi laravel, akan membutuhkan beberapa package tambahan y
 - unzip : handle zip files
 
 ```
-> Sesuaikan versi PHP
 sudo apt-get install php7.4-mbstring php7.4-xml composer unzip
 ```
+> Sesuaikan versi PHP
+> PHP versi 8 butuh menginstall `php8.0-curl`
 
 ### Membuat Database dan User MySQL untuk Aplikasi
 
@@ -314,13 +321,13 @@ server {
 Agar Nginx dapat mengakses `/var/www/html`, maka perlu diberikan akses
 
 ```
-sudo chown www-data:www-data /var/www/html/application/
+sudo chown -R www-data:www-data /var/www/html/CRUD-Laravel-9/
 ```
 
 Selanjutnya adalah mengaktifkan konfigurasi dengan membuat symbolic link menuju direktori `sites-enabled`
 
 ```
-sudo ln -s /etc/nginx/sites-available/sample.com /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/sample.com /etc/nginx/sites-enabled
 ```
 
 Dan terakhir reload Nginx untuk menerapkan perubahan
