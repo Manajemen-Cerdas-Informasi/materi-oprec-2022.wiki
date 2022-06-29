@@ -233,13 +233,13 @@ Aplikasi demo yang akan digunakan adalah https://github.com/laravel/quickstart-b
 Langkah pertama adalah membuat direktori pada Nginx web root untuk menyimpan source code aplikasi, sebagai contoh folder akan dinamakan `application`
 
 ```
-sudo mkdir -p /var/www/html/application
+sudo mkdir -p /var/www/application
 ```
 
 Pindah menuju folder yang baru saja dibuat dan clone aplikasi menggunakan git
 
 ```
-cd /var/www/html/application
+cd /var/www/application
 
 git clone https://github.com/laravel/quickstart-basic .
 ```
@@ -257,7 +257,7 @@ Langkah selanjutnya adalah mengkonfigurasi database aplikasi untuk menggunakan d
 Buka file `.env` menggunakan nano atau text editor apapun
 
 ```
-nano /var/www/html/application/.env
+nano /var/www/application/.env
 ```
 
 Dan ubah konfigurasi menjadi seperti dibawah, mengikuti nama database dan nama user yang telah dibuat pada langkah sebelumnya
@@ -293,7 +293,7 @@ sudo nano /etc/nginx/sites-available/application.com
 
 Beberapa perubahan pada file konfigurasi yang harus dilakukan adalah:
 - Menghapus `default_server` dari `listen` directive
-- Merubah root menjadi `/var/www/html/application/public`
+- Merubah root menjadi `/var/www/application/public`
 - Merubah request handling agar semua request diarahkan ke aplikasi laravel dengan merubah `=404` menjadi `/index.php?$query_string`
 
 Sehingga file konfigurasi menjadi seperti ini
@@ -305,7 +305,7 @@ server {
     
     . . .
 
-    root /var/www/html/application/public;
+    root /var/www/application/public;
     index index.php index.html index.htm index.nginx-debian.html;
 
     ...
@@ -318,10 +318,10 @@ server {
 }
 ```
 
-Agar Nginx dapat mengakses `/var/www/html`, maka perlu diberikan akses
+Agar Nginx dapat mengakses `/var/www/application`, maka perlu diberikan akses
 
 ```
-sudo chown -R www-data:www-data /var/www/html/CRUD-Laravel-9/
+sudo chown -R www-data:www-data /var/www/application/
 ```
 
 Selanjutnya adalah mengaktifkan konfigurasi dengan membuat symbolic link menuju direktori `sites-enabled`
