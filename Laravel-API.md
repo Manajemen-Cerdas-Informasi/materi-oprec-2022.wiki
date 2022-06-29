@@ -1,4 +1,4 @@
-Interaksi dengan komputer, aplikasi ataupun website membutuhkan komponen user interface. Komponen tersebut dapat berupa GUI (Graphical User Interface) berisi menu dan graphical element, keyboard, mouse dan lain-lain. Software tidak membutuhkan GUI untuk berkomunikasi. Pertukaran data dan fungsionalis dilakukan melalui machine-readable interfaces - API.
+Interaksi dengan komputer, aplikasi ataupun website membutuhkan komponen user interface. Komponen tersebut dapat berupa GUI (Graphical User Interface) berisi menu dan graphical element, keyboard, mouse dan lain-lain. Software tidak membutuhkan GUI untuk berkomunikasi. Pertukaran data dan fungsionalitas dilakukan melalui machine-readable interfaces - API.
 
 ## Apa itu API?
 API (Application Programming Interface) adalah sekumpulan kode program yang memungkinkan terjadinya pertukaran data antar aplikasi.
