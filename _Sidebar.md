@@ -11,6 +11,7 @@
     * [Latihan Laravel CRUD](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Latihan-Laravel-CRUD)
   * [Laravel API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel-API)
     * [Apa itu API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel-API#apa-itu-api)
+    * [REST API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel-API#rest-api)
     * [Laravel API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel-API#laravel-api)
     * [Latihan Laravel API](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Laravel-API#latihan-laravel-api)
   * [Deployment](https://github.com/Manajemen-Cerdas-Informasi/materi-oprec-2022/wiki/Deployment)
