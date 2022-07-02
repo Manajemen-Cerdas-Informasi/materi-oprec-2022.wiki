@@ -48,6 +48,8 @@ Sebelum vps dapat menjalankan aplikasi laravel, vps harus memiliki stack yang di
 
 Komponen terpenting sebuah vps untuk mendeploy aplikasi php tentunya adalah Web Sever. Dalam stack ini akan menggunakan web server Nginx.
 
+>NGINX adalah software web server open-source yang berfungsi sebagai reverse proxy, penyeimbang beban HTTP, dan proxy email untuk IMAP, POP3, dan SMTP. - [ref](https://www.hostinger.co.id/tutorial/apa-itu-nginx)
+
 ```bash
 sudo apt-get update
 sudo apt-get install nginx
@@ -73,7 +75,7 @@ mysql -u root -proot
 
 ### Instalasi PHP
 
-Karena Nginx tidak memiliki native PHP seperti web server lain (XAMPP), kita butuh menginstall `php-fpm`. Kita juga perlu menginstall module tambahan yang memungkinkan php untuk berkomunikasi dengan database pada backend aplikasi.
+Karena Nginx tidak memiliki native PHP seperti web server lain (XAMPP apache), kita butuh menginstall `php-fpm`. Kita juga perlu menginstall module tambahan yang memungkinkan php untuk berkomunikasi dengan database pada backend aplikasi.
 
 ```bash
 sudo apt-get install php-fpm php-mysql
